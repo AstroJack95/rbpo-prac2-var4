@@ -6,30 +6,19 @@ on:
 
 jobs:
   sonarcloud:
-    name: Build and Analyze C Code
+    name: Analyze C Code
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Download SonarCloud build-wrapper
-        run: |
-          curl -sSLo build-wrapper.zip https://sonarcloud.io/static/cpp/build-wrapper-linux-x86.zip
-          unzip -q build-wrapper.zip
-
-      - name: Build project with build-wrapper
-        run: |
-          ./build-wrapper-linux-x86/build-wrapper-linux-x86-64 --out-dir bw-output gcc -g -Wall -Wextra main.c -o var4
-
-      - name: SonarCloud Scan
-        uses: SonarSource/sonarqube-scan-action@v4
+      - name: SonarQube Scan
+        uses: SonarSource/sonarqube-scan-action@v5
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         with:
           args: >
             -Dsonar.projectKey=AstroJack95_rbpo-prac2-var4
             -Dsonar.organization=astrojack95
             -Dsonar.sources=.
-            -Dsonar.cfamily.build-wrapper-output=bw-output
