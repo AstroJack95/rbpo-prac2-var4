@@ -1,4 +1,3 @@
-#include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -16,7 +15,9 @@ static int validate_path(const char *path)
     }
     for (size_t i = 0; path[i] != '\0'; i++) {
         unsigned char c = (unsigned char)path[i];
-        if (!(isalnum(c) || c == '/' || c == '.' || c == '_' || c == '-')) {
+        int is_alpha = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
+        int is_digit = (c >= '0' && c <= '9');
+        if (!(is_alpha || is_digit || c == '/' || c == '.' || c == '_' || c == '-')) {
             return 0;
         }
     }
