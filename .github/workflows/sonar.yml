@@ -15,8 +15,8 @@ jobs:
 
       - name: Build C code and generate compile_commands.json
         run: |
-          gcc -g main.c -o var4
-          python3 -c 'import json, os; json.dump([{"directory": os.getcwd(), "command": "/usr/bin/gcc -g main.c -o var4", "file": os.path.join(os.getcwd(), "main.c")}], open("compile_commands.json", "w"))'
+          gcc -std=gnu99 -Wno-implicit-function-declaration -g main.c -o var4
+          python3 -c 'import json, os; json.dump([{"directory": os.getcwd(), "command": "/usr/bin/gcc -std=gnu99 -Wno-implicit-function-declaration -g main.c -o var4", "file": os.path.join(os.getcwd(), "main.c")}], open("compile_commands.json", "w"))'
 
       - name: SonarQube Scan
         uses: SonarSource/sonarqube-scan-action@v8
